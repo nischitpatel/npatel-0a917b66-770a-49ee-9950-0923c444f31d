@@ -8,6 +8,7 @@ export interface TaskDto {
   status: TaskStatus;
   category: TaskCategory;
   ownerId: string;
+  ownerEmail: string;
   organizationId: string;
   createdAt: string;
   updatedAt: string;

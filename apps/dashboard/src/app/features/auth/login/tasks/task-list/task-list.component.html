@@ -21,7 +21,7 @@
             <b>{{ task.title }}</b>
           </div>
           <div class="task-meta">
-            <small>Created by: {{ task.ownerId }}</small>
+            <small>Created by: {{ getCreatorLabel(task) }}</small>
           </div>
           <p class="task-desc" *ngIf="task.description">{{ task.description }}</p>
           <div class="task-actions">

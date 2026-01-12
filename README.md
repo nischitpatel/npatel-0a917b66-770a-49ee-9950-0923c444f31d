@@ -1,104 +1,252 @@
-# New Nx Repository
+# SECURE TASK MANAGER APPLICATION WITH AUDIT LOGGING
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+## Table of Contents
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+1. [Project Overview](#project-overview)
+2. [Setup Instructions](#setup-instructions)
+3. [Architecture Overview](#architecture-overview)
+4. [Data Model Explanation](#data-model-explanation)
+5. [Access Control Implementation](#access-control-implementation)
+6. [API Documentation](#api-documentation)
+7. [Future Considerations](#future-considerations)
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/nx-api/js?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+---
 
-## Generate a library
+## Project Overview
 
-```sh
-npx nx g @nx/js:lib packages/pkg1 --publishable --importPath=@my-org/pkg1
+The **Task Manager** is a multi-organization system built with **NestJS**, **TypeORM**, and **Angular** frontend. It supports:
+
+* CRUD operations for tasks
+* **Audit logging** of all task actions (create, read, update, delete)
+* Role-based access control (RBAC)
+* Multi-organization support
+
+Audit logs allow tracking **who performed what action** on which task and when, ensuring compliance and accountability.
+
+---
+
+## Setup Instructions
+
+### Prerequisites
+
+* Node.js >= 20
+* npm >= 9
+* SQLite or PostgreSQL database
+* NX CLI
+
+### Backend Setup
+
+1. Navigate to backend:
+
+```bash
+cd apps/api
 ```
 
-## Run tasks
+2. Install dependencies:
 
-To build the library use:
-
-```sh
-npx nx build pkg1
+```bash
+npm install
 ```
 
-To run any task with Nx use:
+3. Create `.env` file with the following variables:
 
-```sh
-npx nx <target> <project-name>
+```dotenv
+# JWT
+JWT_SECRET=<jwt_secret>
+JWT_EXPIRATION=3600s
 ```
 
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
+5. Start backend server:
 
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Versioning and releasing
-
-To version and release the library use
-
-```
-npx nx release
+```bash
+npx nx serve api
 ```
 
-Pass `--dry-run` to see what would happen without actually releasing the library.
+### Frontend Setup
 
-[Learn more about Nx release &raquo;](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+1. Navigate to frontend:
 
-## Keep TypeScript project references up to date
-
-Nx automatically updates TypeScript [project references](https://www.typescriptlang.org/docs/handbook/project-references.html) in `tsconfig.json` files to ensure they remain accurate based on your project dependencies (`import` or `require` statements). This sync is automatically done when running tasks such as `build` or `typecheck`, which require updated references to function correctly.
-
-To manually trigger the process to sync the project graph dependencies information to the TypeScript project references, run the following command:
-
-```sh
-npx nx sync
+```bash
+cd apps/dashboard
 ```
 
-You can enforce that the TypeScript project references are always in the correct state when running in CI by adding a step to your CI job configuration that runs the following command:
+2. Install dependencies:
 
-```sh
-npx nx sync:check
+```bash
+npm install
 ```
 
-[Learn more about nx sync](https://nx.dev/reference/nx-commands#sync)
+3. Start frontend:
 
-## Nx Cloud
-
-Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
-
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-### Set up CI (non-Github Actions CI)
-
-**Note:** This is only required if your CI provider is not GitHub Actions.
-
-Use the following command to configure a CI workflow for your workspace:
-
-```sh
-npx nx g ci-workflow
+```bash
+npx nx serve dashboard
 ```
 
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+Backend API will run at `http://localhost:3000/api`, frontend at `http://localhost:4200`.
 
-## Install Nx Console
+---
 
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
+## Architecture Overview
 
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+### NX Monorepo Layout
 
-## Useful links
+```
+/apps
+  /api        --> NestJS backend
+  /dashboard  --> Angular frontend
+/libs
+  /auth       --> JWT, RBAC logic, and decorators
+  /data       --> Shared interfaces, DTOs, enums
+```
 
-Learn more:
+**Rationale:**
 
-- [Learn more about this workspace setup](https://nx.dev/nx-api/js?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+* Modular development with reusable shared libraries
+* Shared TypeScript interfaces prevent duplication between backend and frontend
+* Centralized RBAC and DTO definitions for consistency
 
-And join the Nx community:
+---
 
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## Data Model Explanation
+
+### Entities
+
+#### **User**
+
+* `id`, `email`, `password` (hashed), `role`, `organizationId`, `createdAt`
+* Relations: belongs to **Organization**, has many **AuditLogs**
+
+#### **Organization**
+
+* `id`, `name`
+* Relations: has many **Users**, has many **Tasks**, has many **AuditLogs**
+
+#### **Task**
+
+* `id`, `title`, `description`, `status` (`PENDING` by default), `category` (`WORK` by default), `ownerId`, `organizationId`, `createdAt`, `updatedAt`
+* Relations: belongs to **User** (owner), belongs to **Organization**, has many **AuditLogs**
+
+#### **AuditLog**
+
+* `id`, `action` (enum `AuditAction`), `metadata` (optional JSON), `userId`, `taskId`, `organizationId`, `createdAt`
+* Relations: belongs to **User**, belongs to **Task**, belongs to **Organization**
+
+### ERD Diagram
+
+<img src="docs/ERD.png" alt="Task Manager ERD" width="800"/>
+
+* Tasks are owned by users within an organization.
+* AuditLogs track all task-related actions with references to the actor (User), the Task, and Organization context.
+
+---
+
+## Access Control Implementation
+
+### Roles
+
+* **OWNER** – Full permissions on all tasks in their organization
+* **ADMIN** – Can only edit/delete tasks they created
+* **VIEWER** – Can read their own tasks
+
+### Permissions (mapped via RBAC)
+
+| Permission    | Description                                  |
+| ------------- | -------------------------------------------- |
+| TASK_CREATE   | Create tasks                                 |
+| TASK_READ     | Read single task                             |
+| TASK_READ_ALL | Read all tasks in organization (Owner/Admin) |
+| TASK_UPDATE   | Update tasks                                 |
+| TASK_DELETE   | Delete tasks                                 |
+| AUDIT_READ    | View audit logs                              |
+
+### JWT Integration
+
+* JWT tokens include `userId`, `role`, and `organizationId`
+* `JwtAuthGuard` validates token
+* `RbacGuard` enforces role-based permissions for each endpoint
+* Task access checks consider both **role** and **ownership**
+
+---
+
+## API Documentation
+
+### Task Endpoints
+
+| Method | Endpoint     | Role/Permission Required | Description                       |
+| ------ | ------------ | ------------------------ | --------------------------------- |
+| POST   | `/tasks`     | TASK_CREATE              | Create a task                     |
+| GET    | `/tasks`     | TASK_READ/TASK_READ_ALL  | List tasks (scope varies by role) |
+| GET    | `/tasks/:id` | TASK_READ                | Get task by ID                    |
+| PUT    | `/tasks/:id` | TASK_UPDATE              | Update task by ID                 |
+| DELETE | `/tasks/:id` | TASK_DELETE              | Delete task by ID                 |
+
+**Sample Request – Create Task**
+
+```json
+POST /tasks
+{
+  "title": "Finish Report",
+  "description": "Complete Q1 financial report",
+  "status": "PENDING",
+  "category": "WORK"
+}
+```
+
+**Sample Response**
+
+```json
+{
+  "id": "uuid",
+  "title": "Finish Report",
+  "description": "Complete Q1 financial report",
+  "status": "PENDING",
+  "category": "WORK",
+  "ownerId": "uuid",
+  "ownerEmail": "owner@example.com",
+  "organizationId": "uuid",
+  "createdAt": "2026-01-12T10:00:00Z",
+  "updatedAt": "2026-01-12T10:00:00Z"
+}
+```
+
+### AuditLog Endpoints
+
+| Method | Endpoint     | Role/Permission Required | Description             |
+| ------ | ------------ | ------------------------ | ----------------------- |
+| GET    | `/audit-log` | AUDIT_READ               | Retrieve all audit logs |
+
+**Sample Response**
+
+```json
+[
+  {
+    "id": "uuid",
+    "action": "TASK_CREATED",
+    "metadata": { "title": "Finish Report", "status": "PENDING" },
+    "user": { "id": "uuid", "email": "owner@example.com" },
+    "task": { "id": "uuid", "title": "Finish Report" },
+    "organization": { "id": "uuid", "name": "Finance Dept" },
+    "createdAt": "2026-01-12T10:00:00Z"
+  }
+]
+```
+
+---
+
+## Future Considerations
+
+1. **Advanced Role Delegation**
+
+   * Temporary or task-specific permissions
+   * Delegated ownership for special cases
+
+2. **Production-ready Security**
+
+   * JWT refresh tokens
+   * CSRF protection for frontend forms
+   * RBAC caching for performance
+
+3. **Scaling Permissions Checks**
+
+   * Use Redis or in-memory cache for permissions
+   * Optimize organization-wide task queries

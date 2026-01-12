@@ -29,9 +29,32 @@ export class AuthService {
   }
 
   get user() {
+    // const u = localStorage.getItem('user');
+    // return u ? JSON.parse(u) : null;
     const u = localStorage.getItem('user');
-    return u ? JSON.parse(u) : null;
+    if (!u) return null;
+
+    try {
+      return JSON.parse(u);
+    } catch {
+      // corrupted or invalid JSON, clean up
+      localStorage.removeItem('user');
+      return null;
+    }
   }
+
+  get userEmail(): string | null {
+    const token = localStorage.getItem('access_token');
+    if (!token) return null;
+  
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      return payload.email ?? null;
+    } catch {
+      return null;
+    }
+  }
+  
 
   isLoggedIn() {
     return !!this.token;

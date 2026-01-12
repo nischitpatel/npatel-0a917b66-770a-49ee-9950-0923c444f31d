@@ -4,6 +4,7 @@ import {
   Column,
   ManyToOne,
   CreateDateColumn,
+  Index,
 } from 'typeorm';
 import { User } from '../users/user.entity';
 import { Task } from '../tasks/task.entity';
@@ -15,17 +16,17 @@ export enum AuditAction {
   TASK_DELETED = 'TASK_DELETED',
   TASK_ASSIGNED = 'TASK_ASSIGNED',
   TASK_STATUS_CHANGED = 'TASK_STATUS_CHANGED',
+  TASK_READ = 'TASK_READ',
+  TASK_READ_ALL = 'TASK_READ_ALL',
 }
 
-@Entity()
+@Entity('audit_logs')
 export class AuditLog {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({
-    type: 'enum',
-    enum: AuditAction,
-  })
+  @Column({ type: 'text' })
+  @Index()
   action: AuditAction;
 
   @Column({ type: 'json', nullable: true })
@@ -35,14 +36,24 @@ export class AuditLog {
   @ManyToOne(() => User, (user) => user.auditLogs, { nullable: false })
   user: User;
 
+  @Column()
+  userId: string;
+
   /** Task being acted on */
   @ManyToOne(() => Task, (task) => task.auditLogs, { nullable: true })
   task?: Task;
+
+  @Column({ nullable: true })
+  taskId?: string;
 
   /** Organization scope */
   @ManyToOne(() => Organization, (org) => org.auditLogs, { nullable: false })
   organization: Organization;
 
+  @Column()
+  organizationId: string;
+
   @CreateDateColumn()
+  @Index()
   createdAt: Date;
 }

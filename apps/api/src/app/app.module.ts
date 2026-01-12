@@ -12,26 +12,20 @@ import { OrganizationsModule } from './entities/organizations/organizations.modu
 import { User } from './entities/users/user.entity';
 import { Organization } from './entities/organizations/organization.entity';
 import { Task } from './entities/tasks/task.entity';
+import { AuditLog } from './entities/audit-log/audit-log.entity';
+
 
 @Module({
   imports: [AuthModule, MeModule, TasksModule, AuditLogModule, 
     TypeOrmModule.forRoot({
       ...typeOrmConfig,
-      entities: [User, Organization, Task],
+      entities: [User, Organization, Task, AuditLog],
     }),
     UsersModule,
     OrganizationsModule
   ],
   controllers: [AppController], //, AuthController
   providers: [AppService,
-    // {
-    //   provide: APP_GUARD,
-    //   useClass: JwtAuthGuard,
-    // },
-    // {
-    //   provide: APP_GUARD,
-    //   useClass: RbacGuard,
-    // },
   ], //[AppService, AuthService],
 })
 export class AppModule {}
