@@ -1,0 +1,32 @@
+<div class="audit-container">
+    <h2>Audit Logs</h2>
+  
+    <p *ngIf="loading">Loading audit logs...</p>
+    <p *ngIf="error" class="error">{{ error }}</p>
+  
+    <table *ngIf="!loading && !error && auditLogs.length">
+      <thead>
+        <tr>
+          <th>Action</th>
+          <th>Entity</th>
+          <th>Entity ID</th>
+          <th>User</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let log of auditLogs">
+          <td>{{ log.action }}</td>
+          <td>{{ log.entity }}</td>
+          <td>{{ log.entityId }}</td>
+          <td>{{ log.userEmail }}</td>
+          <td>{{ log.createdAt | date:'short' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <p *ngIf="!loading && !auditLogs.length">
+      No audit logs found.
+    </p>
+  </div>
+  
