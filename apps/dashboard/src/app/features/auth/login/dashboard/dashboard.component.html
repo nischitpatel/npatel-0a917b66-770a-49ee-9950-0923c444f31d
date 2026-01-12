@@ -1,0 +1,17 @@
+   <div class="dashboard-container">
+    <header class="dashboard-header">
+      <h1>Hello, User!</h1>
+      <button class="add-task-btn" (click)="toggleCreateTask()">
+        {{ showCreateTask ? 'Cancel' : '+ Add Task' }}
+      </button>
+    </header>
+  
+    <section class="create-task-section" *ngIf="showCreateTask">
+      <app-create-task></app-create-task>
+    </section>
+  
+    <section class="task-list-section">
+      <app-task-list></app-task-list>
+    </section>
+  </div>
+  

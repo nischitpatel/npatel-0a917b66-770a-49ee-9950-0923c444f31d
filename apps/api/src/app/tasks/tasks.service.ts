@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Task } from '../entities/tasks/task.entity';
 import { CreateTaskDto, UpdateTaskDto } from '@org/data';
-import { TaskStatus } from '@org/data';
+// import { TaskStatus } from '@org/data';
 import { User } from '../entities/users/user.entity';
 import { Organization } from '../entities/organizations/organization.entity';
 
@@ -21,7 +21,7 @@ export class TasksService {
 ): Promise<Task> {
   const task = this.taskRepo.create({
     ...dto,
-    status: TaskStatus.PENDING,
+    // status: TaskStatus.PENDING,
     owner,
     organization,
   });

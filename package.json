@@ -62,6 +62,7 @@
     "libs/*"
   ],
   "dependencies": {
+    "@angular/cdk": "^21.0.6",
     "@angular/common": "~21.0.0",
     "@angular/compiler": "~21.0.0",
     "@angular/core": "~21.0.0",

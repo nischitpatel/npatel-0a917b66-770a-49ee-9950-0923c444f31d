@@ -1,0 +1,150 @@
+.kanban-board {
+    display: flex;
+    gap: 16px;
+    padding: 1rem;
+    background-color: #0d1117;
+    min-height: 80vh;
+  }
+  
+  .kanban-column {
+    flex: 1;
+    background: #161b22;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid #30363d;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .column-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #adf29f;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+  
+  .no-tasks {
+    color: #8b949e;
+    text-align: center;
+    margin-top: 1rem;
+    font-style: italic;
+  }
+  
+  [cdkDrag] {
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 8px;
+    cursor: grab;
+    color: #c9d1d9;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  
+  [cdkDrag]:hover {
+    box-shadow: 0 4px 12px rgba(63,185,80,0.3);
+    transform: translateY(-2px);
+  }
+  
+  .task-header {
+    font-size: 14px;
+    margin-bottom: 4px;
+    color: #adf29f;
+  }
+  
+  .task-meta {
+    font-size: 11px;
+    color: #8b949e;
+    margin-bottom: 6px;
+  }
+  
+  .task-desc {
+    font-size: 13px;
+    color: #c9d1d9;
+    margin-bottom: 8px;
+  }
+  
+  .task-actions button {
+    margin-right: 4px;
+    padding: 0.4rem 0.6rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  
+  .edit-btn {
+    background-color: #3fb950;
+    color: #0d1117;
+  }
+  
+  .edit-btn:hover {
+    background-color: #33a544;
+  }
+  
+  .delete-btn {
+    background-color: #d73a49;
+    color: #ffffff;
+  }
+  
+  .delete-btn:hover {
+    background-color: #b7323f;
+  }
+  
+  .task-edit input,
+  .task-edit textarea,
+  .task-edit select {
+    display: block;
+    width: 100%;
+    margin-bottom: 6px;
+    padding: 0.6rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid #30363d;
+    background-color: #0d1117;
+    color: #c9d1d9;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  
+  .task-edit input:focus,
+  .task-edit textarea:focus,
+  .task-edit select:focus {
+    border-color: #3fb950;
+    box-shadow: 0 0 0 3px rgba(63,185,80,0.3);
+  }
+  
+  textarea {
+    resize: vertical;
+    min-height: 60px;
+  }
+  
+  .save-btn {
+    background-color: #3fb950;
+    color: #0d1117;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 6px;
+    margin-right: 4px;
+    cursor: pointer;
+  }
+  
+  .save-btn:hover {
+    background-color: #33a544;
+  }
+  
+  .cancel-btn {
+    background-color: #8b949e;
+    color: #0d1117;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  .cancel-btn:hover {
+    background-color: #6e7681;
+  }
+  

@@ -52,6 +52,9 @@
     "serve": {
       "continuous": true,
       "executor": "@angular-devkit/build-angular:dev-server",
+      "options": {
+        "proxyConfig": "apps/dashboard/proxy.config.json"
+      },
       "configurations": {
         "production": {
           "buildTarget": "dashboard:build:production"
